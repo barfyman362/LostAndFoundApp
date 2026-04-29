@@ -64,7 +64,7 @@ public class AdvertDetailActivity extends AppCompatActivity {
         });
     }
 
-    // shows the details for the selected advert
+    // loads advert data from SQLite and displays it on screen
     private void loadAdvert() {
         Advert advert = dbHelper.getAdvert(advertId);
 
@@ -100,7 +100,7 @@ public class AdvertDetailActivity extends AppCompatActivity {
         }
     }
 
-    // deletes the advert after the item is dealt with
+    // removes the advert once the item has been dealt with
     private void removeAdvert() {
         boolean deleted = dbHelper.deleteAdvert(advertId);
 

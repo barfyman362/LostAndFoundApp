@@ -20,7 +20,7 @@ public class MainActivity extends AppCompatActivity {
         btnCreateAdvert = findViewById(R.id.btnCreateAdvert);
         btnShowAdverts = findViewById(R.id.btnShowAdverts);
 
-        // opens the create advert screen
+        // opens the screen for adding a new lost/found item
         btnCreateAdvert.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -29,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // opens the saved adverts list
+        // opens the screen that lists saved adverts
         btnShowAdverts.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

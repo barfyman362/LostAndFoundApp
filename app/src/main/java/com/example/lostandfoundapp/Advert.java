@@ -1,5 +1,6 @@
 package com.example.lostandfoundapp;
 
+// basic class to hold one lost/found advert
 public class Advert {
 
     int id;

@@ -79,7 +79,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         });
     }
 
-    // loads categories into spinner
+    // loads the category options into the spinner
     private void setUpSpinner() {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
@@ -91,7 +91,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         spinnerCategory.setAdapter(adapter);
     }
 
-    // sets up image picker
+    // stores the selected URI image so it can be saved with the advert
     private void setUpImagePicker() {
         imagePickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -106,7 +106,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
                                         Intent.FLAG_GRANT_READ_URI_PERMISSION
                                 );
                             } catch (Exception e) {
-                                // ignore if already done
+                                // ignore if permission was already granted
                             }
 
                             imagePreview.setImageURI(imageUri);
@@ -116,7 +116,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         );
     }
 
-    // use document picker instead of ACTION_PICK
+    // opens the Android file picker for image selection
     private void pickImage() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.setType("image/*");
@@ -127,7 +127,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         imagePickerLauncher.launch(intent);
     }
 
-    // date picker setup
+    // lets the user choose a date without typing it manually
     private void setUpDatePicker() {
         editDate.setFocusable(false);
 
@@ -152,7 +152,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         });
     }
 
-    // saves advert to database
+    // checks the fields and saves the advert to SQLite
     private void saveAdvert() {
         String type = getSelectedType();
         String name = editName.getText().toString().trim();
@@ -191,6 +191,7 @@ public class CreateAdvertActivity extends AppCompatActivity {
         }
     }
 
+    // returns whether the advert is for a lost or found item
     private String getSelectedType() {
         int id = radioGroupType.getCheckedRadioButtonId();
 

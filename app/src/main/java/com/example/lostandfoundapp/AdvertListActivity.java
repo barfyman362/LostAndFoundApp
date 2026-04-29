@@ -56,6 +56,7 @@ public class AdvertListActivity extends AppCompatActivity {
         loadAdverts(selectedFilter);
     }
 
+    // reloads the list whenever a category is selected
     private void setUpFilterSpinner() {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,

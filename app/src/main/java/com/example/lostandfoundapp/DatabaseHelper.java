@@ -30,7 +30,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    // creates the table the first time the database is used
+    // creates the db table when the app first needs it
     @Override
     public void onCreate(SQLiteDatabase db) {
         String sql = "CREATE TABLE " + TABLE_NAME + " (" +
@@ -48,13 +48,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(sql);
     }
 
+    // reset the table if the db version changes
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
         onCreate(db);
     }
 
-    // adds a new advert to the database
+    // inserts a new lost/found advert into SQLite
     public boolean insertAdvert(String type, String name, String phone, String description,
                                 String category, String date, String location,
                                 String image, String postedTime) {
@@ -77,7 +78,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result != -1;
     }
 
-    // gets all adverts from the database
+    // gets every saved advert, newest first
     public ArrayList<Advert> getAllAdverts() {
         ArrayList<Advert> adverts = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -97,7 +98,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return adverts;
     }
 
-    // gets adverts matching the chosen category
+    // gets only the adverts that match the chosen category
     public ArrayList<Advert> getAdvertsByCategory(String category) {
         ArrayList<Advert> adverts = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -117,6 +118,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return adverts;
     }
 
+    // gets one advert using its db id
     public Advert getAdvert(int id) {
         SQLiteDatabase db = this.getReadableDatabase();
 
@@ -135,7 +137,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return advert;
     }
 
-    // removes an advert from the database
+    // deletes one advert from the db
     public boolean deleteAdvert(int id) {
         SQLiteDatabase db = this.getWritableDatabase();
 
@@ -148,6 +150,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return deletedRows > 0;
     }
 
+    // turns the current db row into an Advert object
     private Advert getAdvertFromCursor(Cursor cursor) {
         int id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID));
         String type = cursor.getString(cursor.getColumnIndexOrThrow(COL_TYPE));
